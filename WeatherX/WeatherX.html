@@ -1,34 +1,151 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Consulte as condições meteorológicas e a previsão do tempo com o WeatherX.">
+
+    <meta name="theme-color" content="#101b2b">
+
+    <link rel="icon" href="img/incone-nuvem.png">
     <link rel="stylesheet" href="WeatherX.css">
-    <title>WeatherX</title>
+
+    <title>WeatherX | Previsão do Tempo</title>
 </head>
 
 <body>
-    <div class="box">
-        <input class="input-city" placeholder="Digite o nome da cidade">
-        <button class="btn-search" onclick="clickBtn()">
-            <img class="icon-search" src="https://www.svgrepo.com/show/488200/find.svg" alt="busca">
-        </button>
 
-        <div class="box-medium">
-            <h2 class="city">Temperatura em Curitiba</h2>
-            <p class="temp">18°C</p>
-        </div>
+    <main class="weather-app">
 
-        <div class="box-small">
-            <img class="img-weather" alt="icone-infot-tempo" src="img/incone-nuvem.png">
-            <p class="text-weather">Nublado</p>
-        </div>
+        <header class="header">
+            <h1>Weather<span>X</span></h1>
+            <p>Consulte o clima de qualquer cidade.</p>
+        </header>
 
-        <p class="humidity">Umidade: 50%</p>
-    </div>
+        <!-- Pesquisa -->
+        <form id="search-form" class="search-form">
 
-    <script src="WeatherX.js"></script>
+            <input
+                type="search"
+                id="input-city"
+                placeholder="Digite uma cidade..."
+                aria-label="Nome da cidade"
+                autocomplete="off"
+                minlength="2"
+                maxlength="100"
+                required
+            >
+
+            <button type="submit" id="btn-search">
+                Buscar
+            </button>
+
+        </form>
+
+        <!-- Mensagens de status -->
+        <p id="status-message"
+            class="status-message"
+            role="status"
+            aria-live="polite">
+            Busque uma cidade para começar.
+        </p>
+
+        <!-- Resultado da pesquisa -->
+        <section id="weather-result"
+            class="weather-result"
+            aria-label="Informações meteorológicas"
+            hidden>
+
+            <!-- Clima atual -->
+            <div class="current-weather">
+
+                <h2 id="city"></h2>
+                <p id="location" class="location"></p>
+
+                <div class="temperature-container">
+
+                    <div>
+                        <p id="temp" class="temperature"></p>
+                        <p id="text-weather"></p>
+                    </div>
+
+                    <span id="weather-icon"
+                        class="weather-icon"
+                        aria-hidden="true">
+                    </span>
+
+                </div>
+
+                <!-- Informações complementares -->
+                <div class="weather-details">
+
+                    <article class="detail-card">
+                        <h3>Umidade</h3>
+                        <p id="humidity"></p>
+                    </article>
+
+                    <article class="detail-card">
+                        <h3>Sensação</h3>
+                        <p id="feels-like"></p>
+                    </article>
+
+                    <article class="detail-card">
+                        <h3>Vento</h3>
+                        <p id="wind-speed"></p>
+                    </article>
+
+                </div>
+
+            </div>
+
+            <!-- Previsão -->
+            <section class="forecast-section">
+
+                <h2>Previsão para 3 dias</h2>
+
+                <div id="forecast"
+                    class="forecast-container">
+                </div>
+
+            </section>
+
+        </section>
+
+        <footer class="footer">
+
+            <p>
+                Dados meteorológicos:
+                <a href="https://open-meteo.com/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Open-Meteo
+                </a>
+                ·
+                <a href="https://creativecommons.org/licenses/by/4.0/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    CC BY 4.0
+                </a>
+            </p>
+
+            <p>
+                Localizações:
+                <a href="https://www.geonames.org/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    GeoNames
+                </a>
+            </p>
+
+        </footer>
+
+    </main>
+
+    <script src="WeatherX.js" defer></script>
+
 </body>
 
 </html>

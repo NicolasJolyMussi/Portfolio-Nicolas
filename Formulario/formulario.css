@@ -47,8 +47,45 @@ main form {
     width: 100%;
 }
 
-input[type="button"] {
+input[type="submit"],
+input[type="reset"] {
     cursor: pointer;
+    padding: 10px 16px;
+    margin-top: 10px;
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+input[type="submit"] {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+input[type="submit"]:hover {
+    background-color: #1d4ed8;
+}
+
+input[type="reset"] {
+    background-color: #e5e7eb;
+    color: #111827;
+}
+
+input[type="reset"]:hover {
+    background-color: #d1d5db;
+}
+
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+#mensagemFormulario {
+    margin-top: 16px;
+    font-size: 14px;
+    line-height: 1.5;
 }
 
 main form table th, main form table td {
@@ -66,4 +103,141 @@ footer{
    border-bottom-right-radius: 5px;
    border-top-left-radius: 5px;
    border-top-right-radius: 5px;
+}
+
+/* Responsividade do formulário */
+
+* {
+    box-sizing: border-box;
+}
+
+main {
+    width: calc(100% - 32px);
+    max-width: 440px;
+}
+
+.form-item > div {
+    margin-top: 14px;
+}
+
+.form-item input:not([type="checkbox"]),
+.form-item select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #999;
+}
+
+header {
+    overflow-x: auto;
+}
+
+header table {
+    width: 100%;
+    max-width: 600px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+
+    main {
+        padding: 16px;
+    }
+
+    header {
+        padding: 12px;
+    }
+
+    header table {
+        font-size: 12px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+}
+
+/* ==============================
+   RESPONSIVIDADE PARA DESKTOP
+============================== */
+
+@media (min-width: 768px) {
+
+    main {
+        width: calc(100% - 64px);
+        max-width: 850px;
+        padding: 32px;
+        margin: 32px auto;
+    }
+
+    .form-item {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 24px;
+        row-gap: 18px;
+    }
+
+    /* Título */
+    .form-item h1 {
+        grid-column: 1 / -1;
+        text-align: center;
+        font-size: 30px;
+        margin-bottom: 12px;
+    }
+
+    /* Espaçamento dos campos */
+    .form-item > div {
+        margin-top: 0;
+        min-width: 0;
+    }
+
+    /* Labels dos campos */
+    .form-item > div > label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 15px;
+    }
+
+    /* Cidade ocupa as duas colunas */
+    .form-item > div:nth-of-type(7) {
+        grid-column: 1 / -1;
+    }
+
+    /* Termos de uso */
+    .form-item > div:nth-of-type(10) {
+        grid-column: 1 / -1;
+    }
+
+    .form-item > div:nth-of-type(10) label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 0;
+    }
+
+    /* Botões */
+    .form-item input[type="submit"],
+    .form-item input[type="reset"] {
+        width: 100%;
+        min-height: 44px;
+        margin-top: 0;
+    }
+
+    /* Mensagem de confirmação */
+    #mensagemFormulario {
+        grid-column: 1 / -1;
+        text-align: center;
+        margin-top: 0;
+    }
+
+    #mensagemFormulario:empty {
+        margin: 0;
+        padding: 0;
+        height: 0;
+    }
+
+    /* Rodapé */
+    footer {
+        padding: 24px;
+    }
 }

@@ -29,43 +29,53 @@
     </header>
     <main>
         <form class="form-item" id="meuFormulario">
-            <h1>Fomulário Cadastro</h1>
+
+            <h1>Formulário de Cadastro</h1>
+        
             <div>
-                <label for="nome">Nome:</label>
+                <label for="txtNome">Nome:</label>
                 <input type="text" id="txtNome" required>
             </div>
+        
             <div>
-                <label for="sobrenome">Sobrenome:</label>
+                <label for="txtSobrenome">Sobrenome:</label>
                 <input type="text" id="txtSobrenome" required>
             </div>
+        
             <div>
-                <label for="genero">Gênero:</label>
-                <select id="txtGenero">
+                <label for="txtGenero">Gênero:</label>
+                <select id="txtGenero" required>
+                    <option value="">Selecione</option>
                     <option value="masculino">Masculino</option>
                     <option value="feminino">Feminino</option>
                 </select>
             </div>
+        
             <div>
-                <label for="estado-civil">Estado Civil:</label>
-                <select id="txtEstado">
+                <label for="txtEstado">Estado civil:</label>
+                <select id="txtEstado" required>
+                    <option value="">Selecione</option>
                     <option value="solteiro">Solteiro(a)</option>
                     <option value="casado">Casado(a)</option>
                     <option value="divorciado">Divorciado(a)</option>
                     <option value="viuvo">Viúvo(a)</option>
                 </select>
             </div>
+        
             <div>
-                <label for="email">Email:</label>
+                <label for="txtEmail">E-mail:</label>
                 <input type="email" id="txtEmail" required>
             </div>
+        
             <div>
-                <label for="data-nascimento">Data de Nascimento:</label>
-                <input type="date" id="txtData" name="data-nascimento" required>
+                <label for="txtData">Data de nascimento:</label>
+                <input type="date" id="txtData" required>
             </div>
+        
             <div>
-                <label for="cidade">Cidade:</label>
-                <select id="txtCidade">
-                    <option value="selecione">Selecione</option>
+                <label for="txtCidade">Cidade:</label>
+                <select id="txtCidade" required>
+                    <option value="">Selecione</option>
                     <option value="curitiba">Curitiba</option>
                     <option value="londrina">Londrina</option>
                     <option value="maringa">Maringá</option>
@@ -73,23 +83,45 @@
                     <option value="pinhais">Pinhais</option>
                 </select>
             </div>
+        
             <div>
-                <label for="password">Senha:</label>
-                <input type="password" id="txtSenha" required>
+                <label for="txtSenha">Senha:</label>
+                <input
+                    type="password"
+                    id="txtSenha"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
             </div>
+        
             <div>
-                <label for="confirm-password">Confirmar Senha:</label>
-                <input type="password" id="txtConfirmar" name="confirm-password" required>
+                <label for="txtConfirmar">Confirmar senha:</label>
+                <input
+                    type="password"
+                    id="txtConfirmar"
+                    autocomplete="new-password"
+                    required
+                >
             </div>
+        
             <div>
-                <p><input type="checkbox" id="txtTermos"> Concordo com os termos acima</p>
+                <label for="txtTermos">
+                    <input type="checkbox" id="txtTermos" required>
+                    Aceito os termos desta demonstração.
+                </label>
             </div>
+        
             <div>
-                <input type="button" value="Salvar" onclick="Salvar()">
+                <input type="submit" value="Salvar">
             </div>
+        
             <div>
-                <input type="button" value="Limpar-Tabela" onclick="ValidarFormulario()" >
+                <input type="reset" value="Limpar formulário">
             </div>
+        
+            <p id="mensagemFormulario" role="status"></p>
+        
         </form>
     </main>
 
