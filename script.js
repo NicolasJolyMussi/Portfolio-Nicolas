@@ -3,7 +3,7 @@ function enviarMensagem(event) {
     event.preventDefault();
 
     const nome = document.getElementById('nome').value.trim();
-    const mensagem = document.getElementById('mensagem').value.trim();    
+    const mensagem = document.getElementById('mensagem').value.trim();
     const telefone = '5541999005683'
     const status = document.getElementById('status-form');
 
