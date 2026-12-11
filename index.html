@@ -28,13 +28,13 @@
 
         <div class="menu-overlay"></div>
 
-        <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+        <button type="button" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal">
             <span></span>
             <span></span>
             <span></span>
         </button>
 
-        <ul class="menu">
+        <ul id="menu-principal" class="menu">
             <li>
                 <a href="#inicio" class="menu-link">Início</a>
             </li>
@@ -60,7 +60,7 @@
 
 
     <main id="inicio" class="cabecalho">
-        <img src="img/webp/Eu.webp" alt="Foto de Nícolas Joly Mussi" class="foto-perfil">
+        <img src="img/webp/Eu.webp" alt="Foto de Nícolas Joly Mussi" class="foto-perfil" fetchpriority="high">
         <h1>Nícolas Joly Mussi</h1>
         <div class="hero-divisor"></div>
         <p class="cabecalho-sub-titulo">Estudante de Engenharia de Software</p>
@@ -134,19 +134,57 @@
     <section id="projetos" class="projetos">
         <h2 class="projetos-titulo">Meus Projetos</h2>
 
-        <div class="filtro-projetos">
-            <button class="filtro-botao ativo" data-filtro="todos">Todos</button>
-            <button class="filtro-botao" data-filtro="ecommerce">E-commerce</button>
-            <button class="filtro-botao" data-filtro="landing">Landing Page</button>
-            <button class="filtro-botao" data-filtro="fullstack">Full-stack</button>
-            <button class="filtro-botao" data-filtro="api">API</button>
-            <button class="filtro-botao" data-filtro="academico">Acadêmico</button>
-        </div>
+        <div class="filtro-projetos"
+    role="group"
+    aria-label="Filtrar projetos por categoria">
 
-        <div class="projetos-caixa">
+    <button type="button" class="filtro-botao ativo"
+        data-filtro="todos" aria-pressed="true"
+        aria-controls="lista-projetos">
+        Todos
+    </button>
+
+    <button type="button" class="filtro-botao"
+        data-filtro="ecommerce" aria-pressed="false"
+        aria-controls="lista-projetos">
+        E-commerce
+    </button>
+
+    <button type="button" class="filtro-botao"
+        data-filtro="landing" aria-pressed="false"
+        aria-controls="lista-projetos">
+        Landing Page
+    </button>
+
+    <button type="button" class="filtro-botao"
+        data-filtro="fullstack" aria-pressed="false"
+        aria-controls="lista-projetos">
+        Full-stack
+    </button>
+
+    <button type="button" class="filtro-botao"
+        data-filtro="api" aria-pressed="false"
+        aria-controls="lista-projetos">
+        API
+    </button>
+
+    <button type="button" class="filtro-botao"
+        data-filtro="academico" aria-pressed="false"
+        aria-controls="lista-projetos">
+        Acadêmico
+    </button>
+
+</div>
+
+<p id="contador-projetos"
+    class="contador-projetos"
+    role="status"
+    aria-live="polite"></p>
+
+<div class="projetos-caixa" id="lista-projetos">
 
             <div class="projetos-card reveal" data-categoria="ecommerce">
-                <img src="img/webp/TelaVolvo.webp" alt="Projeto Volvo" class="projetos-imagem">
+                <img src="img/webp/TelaVolvo.webp" alt="Projeto Volvo" class="projetos-imagem" loading="lazy" decoding="async">
                 <div class="caixa-textos-projetos">
                     <h3 class="info-projetos">Loja de Caminhões</h3>
                     <p class="paragrafo-projetos">Loja virtual moderna e especializada na venda de caminhões novos e
@@ -165,13 +203,28 @@
                 <img src="img/webp/TelaFomulario.webp" alt="Projeto Formulario" class="projetos-imagem">
                 <div class="caixa-textos-projetos">
                     <h3 class="info-projetos">Formulário</h3>
-                    <p class="paragrafo-projetos">Formulário simples, feito em ambiente acadêmico.</p>
+                    <p class="paragrafo-projetos">
+                        Formulário de cadastro responsivo com validação de
+                        campos, confirmação de senha, verificação de dados
+                        e mensagens de feedback. Projeto acadêmico desenvolvido
+                        com HTML, CSS e JavaScript.
+                    </p>
+                    
                     <div class="link-projeto">
-                        <a href="Formulario/formulario.html" target="_blank" class="efeito-transform">💻
-                            Projeto</a>
-                        <a href="https://github.com/NicolasJolyMussi/Formulario" target="_blank"
-                            class="codigo efeito-transform">📁
-                            Código</a>
+                    
+                        <a href="Formulario/formulario.html"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="efeito-transform">
+                            💻 Projeto
+                        </a>
+                    
+                        <a href="https://github.com/NicolasJolyMussi/Portfolio-Nicolas/tree/redesign-v2/Formulario"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="codigo efeito-transform">
+                            📁 Código
+                        </a>
                     </div>
                 </div>
             </div>
@@ -227,15 +280,28 @@
                 <img src="img/webp/tela-tempo.webp" alt="WeatherX App" class="projetos-imagem">
                 <div class="caixa-textos-projetos">
                     <h3 class="info-projetos">WeatherX</h3>
-                    <p class="paragrafo-projetos">Confira a temperatura atual, previsões e condições do tempo com dados
-                        precisos e uma interface simples e intuitiva. Tudo o que você precisa saber sobre o clima, em
-                        poucos segundos.</p>
+                    <p class="paragrafo-projetos">
+                        Aplicação meteorológica responsiva integrada à API
+                        Open-Meteo, com pesquisa por cidade, temperatura atual,
+                        sensação térmica, umidade e previsão para três dias.
+                        Desenvolvida com HTML, CSS e JavaScript.
+                    </p>
+                    
                     <div class="link-projeto">
-                        <a href="WeatherX/WeatherX.html" target="_blank" class="efeito-transform">💻
-                            Projeto</a>
-                        <a href="https://github.com/NicolasJolyMussi/WeatherX" target="_blank"
-                            class="codigo efeito-transform">📁
-                            Código</a>
+                    
+                        <a href="WeatherX/WeatherX.html"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="efeito-transform">
+                            💻 Projeto
+                        </a>
+                    
+                        <a href="https://github.com/NicolasJolyMussi/Portfolio-Nicolas/tree/redesign-v2/WeatherX"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="codigo efeito-transform">
+                            📁 Código
+                        </a>
                     </div>
                 </div>
             </div>
@@ -275,14 +341,30 @@
                 <span class="badge-destaque">🏆 Destaque</span>
                 <img src="img/webp/FGTS.webp" alt="FGTS" class="projetos-imagem">
                 <div class="caixa-textos-projetos">
-                    <h3 class="info-projetos">Site para antecipação do FGTS</h3>
-                    <p class="paragrafo-projetos">Simulador de antecipação do FGTS com front-end e um back-end próprio em
-                        Node.js, unindo interface e servidor num único projeto full-stack.</p>
-                    <div class="link-projeto">
-                        <a href="SiteFGTS/front.html" target="_blank" class="efeito-transform">💻
-                            Projeto</a>
-                        <a href="#" class="codigo efeito-transform" aria-disabled="true" title="Repositório não disponível">📁
-                            Código</a>
+                    <h3 class="info-projetos">FGTS Fácil</h3>
+
+<p class="paragrafo-projetos">
+    Aplicação full-stack de educação financeira,
+    desenvolvida com JavaScript, Node.js e Express.
+    Possui integração local com a API Gemini e
+    modo demonstração disponível na web.
+</p>
+
+<div class="link-projeto">
+
+    <a href="SiteFGTS/front.html"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="efeito-transform">
+        💻 Projeto
+    </a>
+
+    <a href="https://github.com/NicolasJolyMussi/Portfolio-Nicolas/tree/redesign-v2/SiteFGTS"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="codigo efeito-transform">
+        📁 Código
+    </a>
                     </div>
                 </div>
             </div>
@@ -322,16 +404,56 @@
         </div>
 
         <form class="formulario-contato" id="formulario">
+
             <div class="grupo-form">
-                <label for="nome" class="rotulo-oculto">Nome</label>
-                <input placeholder="Nome" class="campo-form" id="nome" name="nome" type="text" required>
-            </div>
-            <div class="grupo-form">
-                <label for="mensagem" class="rotulo-oculto">Mensagem</label>
-                <textarea class="campo-form" placeholder="Digite sua mensagem" id="mensagem" name="mensagem" rows="5" required></textarea>
+        
+                <label for="nome" class="rotulo-form">
+                    Seu nome
+                </label>
+        
+                <input
+                    placeholder="Como posso chamar você?"
+                    class="campo-form"
+                    id="nome"
+                    type="text"
+                    autocomplete="name"
+                    minlength="2"
+                    maxlength="80"
+                    required
+                >
+        
             </div>
         
-            <button type="submit" class="botao-form">Enviar Mensagem</button>
+            <div class="grupo-form">
+        
+                <label for="mensagem" class="rotulo-form">
+                    Sua mensagem
+                </label>
+        
+                <textarea
+                    class="campo-form"
+                    placeholder="Escreva sua mensagem..."
+                    id="mensagem"
+                    rows="5"
+                    minlength="5"
+                    maxlength="500"
+                    required
+                ></textarea>
+        
+            </div>
+        
+            <p class="aviso-form">
+                Ao continuar, seu nome e sua mensagem serão encaminhados
+                ao WhatsApp. Não informe dados sensíveis.
+            </p>
+        
+            <button type="submit" class="botao-form">
+                Continuar no WhatsApp
+            </button>
+        
+            <p id="status-form" class="status-form" role="status"
+                aria-live="polite"></p>
+        
         </form>
     </section>
 

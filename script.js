@@ -1,45 +1,120 @@
 function enviarMensagem(event) {
 
-    event.preventDefault()
+    event.preventDefault();
 
-    const nome = document.getElementById('nome').value;
-    const mensagem = document.getElementById('mensagem').value;
+    const nome = document.getElementById('nome').value.trim();
+    const mensagem = document.getElementById('mensagem').value.trim();    
     const telefone = '5541999005683'
+    const status = document.getElementById('status-form');
 
-    const texto = `Olá, me chamo ${nome}, ${mensagem}`
+    status.textContent = '';
 
-    const msgFormatada = encodeURIComponent(texto)
+    // Validar o nome
 
-    const url = `https://wa.me/${telefone}?text=${msgFormatada}`
+    if (nome.length < 2 || nome.length > 80) {
+        status.textContent = 'Informe um nome válido.';
+        document.getElementById('nome').focus();
+        return;
+    }
 
-    console.log(url)
+    // Validar a mensagem
 
-    window.open(url, '_blank')
+    if (mensagem.length < 5 || mensagem.length > 500) {
+        status.textContent =
+            'A mensagem deve conter entre 5 e 500 caracteres.';
 
+        document.getElementById('mensagem').focus();
+        return;
+    }
+
+    // Preparar a mensagem
+
+    const texto = `Olá, me chamo ${nome}.\n\n${mensagem}`;
+
+    const msgFormatada = encodeURIComponent(texto);
+
+    const url = `https://wa.me/${telefone}?text=${msgFormatada}`;
+
+    // Abrir o WhatsApp
+
+    window.open(url, '_blank', 'noopener,noreferrer');
+
+    status.textContent =
+        'Finalize o envio no WhatsApp. Caso não abra, permita pop-ups e tente novamente.';
 }
+
+// Limpar o feedback quando o formulário for editado
+
+document.getElementById('formulario')?.addEventListener('input', () => {
+    document.getElementById('status-form').textContent = '';
+});
 
 const menu = document.querySelector('.menu');
 const toggleBtn = document.querySelector('.menu-toggle');
 const overlay = document.querySelector('.menu-overlay');
 
+function controlarMenu(aberto) {
+
+    menu.classList.toggle('aberto', aberto);
+
+    overlay.classList.toggle('aberto', aberto);
+
+    document.body.classList.toggle('menu-aberto', aberto);
+
+    toggleBtn.setAttribute('aria-expanded', String(aberto));
+
+    toggleBtn.setAttribute(
+        'aria-label',
+        aberto ? 'Fechar menu' : 'Abrir menu'
+    );
+}
+
 function fecharMenu() {
-    menu.classList.remove('aberto');
-    overlay.classList.remove('aberto');
-    toggleBtn.setAttribute('aria-expanded', 'false');
+    controlarMenu(false);
 }
 
 if (toggleBtn && menu && overlay) {
+
     toggleBtn.addEventListener('click', () => {
-        const aberto = menu.classList.toggle('aberto');
-        overlay.classList.toggle('aberto', aberto);
-        toggleBtn.setAttribute('aria-expanded', aberto);
+
+        const aberto = !menu.classList.contains('aberto');
+
+        controlarMenu(aberto);
     });
 
-    overlay.addEventListener('click', fecharMenu);
+    overlay.addEventListener('click', () => {
+        fecharMenu();
+        toggleBtn.focus();
+    });
 
     document.querySelectorAll('.menu-link').forEach(link => {
-        link.addEventListener('click', fecharMenu);
+
+        link.addEventListener('click', () => {
+
+            if (menu.classList.contains('aberto')) {
+                fecharMenu();
+                toggleBtn.focus({ preventScroll: true });
+            }
+        });
     });
+
+    // Fechar o menu com a tecla Escape
+
+    document.addEventListener('keydown', event => {
+
+        if (
+            event.key === 'Escape' &&
+            menu.classList.contains('aberto')
+        ) {
+            fecharMenu();
+            toggleBtn.focus();
+        }
+    });
+
+    // Restaurar o menu ao retornar para desktop
+
+    window.matchMedia('(max-width: 768px)')
+        .addEventListener('change', fecharMenu);
 }
 
 document.querySelectorAll('.link-projeto a.codigo').forEach(link => {
@@ -94,62 +169,136 @@ if (linkEmail) {
     });
 }
 
-// Esconde o botão do menu ao rolar para baixo, mostra ao rolar para cima
-let ultimoScroll = 0;
-
-// Só mostra o botão quando estiver perto do topo da página
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 80) {
-        toggleBtn.classList.add('escondido');
-    } else {
-        toggleBtn.classList.remove('escondido');
-    }
-
-    if (menu.classList.contains('aberto')) {
-        fecharMenu();
-    }
-});
-
 const formulario = document.getElementById('formulario');
 if (formulario) {
     formulario.addEventListener('submit', enviarMensagem);
 }
 
+// ==============================
+// FILTROS DE PROJETOS
+// ==============================
+
 const botoesFiltro = document.querySelectorAll('.filtro-botao');
 const cardsProjetos = document.querySelectorAll('.projetos-card');
 
+const contadorProjetos = document.getElementById('contador-projetos');
+
+// Atualizar a quantidade de projetos
+
+function atualizarContador(quantidade) {
+
+    if (quantidade === 0) {
+        contadorProjetos.textContent =
+            'Nenhum projeto encontrado nesta categoria.';
+        return;
+    }
+
+    contadorProjetos.textContent = quantidade === 1
+        ? '1 projeto encontrado'
+        : `${quantidade} projetos encontrados`;
+}
+
+// Filtrar os projetos
+
+function filtrarProjetos(filtro) {
+
+    let quantidade = 0;
+
+    botoesFiltro.forEach(botao => {
+
+        const ativo = botao.dataset.filtro === filtro;
+
+        botao.classList.toggle('ativo', ativo);
+
+        botao.setAttribute('aria-pressed', String(ativo));
+    });
+
+    cardsProjetos.forEach(card => {
+
+        const categorias = card.dataset.categoria
+            .trim()
+            .split(/\s+/);
+
+        const mostrar =
+            filtro === 'todos' ||
+            categorias.includes(filtro);
+
+        card.hidden = !mostrar;
+
+        if (mostrar) {
+
+            card.classList.add('visivel');
+
+            quantidade++;
+        }
+    });
+
+    atualizarContador(quantidade);
+}
+
+// Eventos dos botões
+
 botoesFiltro.forEach(botao => {
+
     botao.addEventListener('click', () => {
-        botoesFiltro.forEach(b => b.classList.remove('ativo'));
-        botao.classList.add('ativo');
 
-        const filtro = botao.dataset.filtro;
-
-        cardsProjetos.forEach(card => {
-            const categoria = card.dataset.categoria;
-            const mostrar = filtro === 'todos' || categoria === filtro;
-            card.classList.toggle('escondido', !mostrar);
-            if (mostrar) card.classList.add('visivel'); // garante que apareça mesmo se o observer não disparou ainda
-        });
+        filtrarProjetos(botao.dataset.filtro);
     });
 });
+
+// Contagem inicial
+
+atualizarContador(cardsProjetos.length);
+
+// ==============================
+// ANIMAÇÕES DE ENTRADA
+// ==============================
 
 const elementosReveal = document.querySelectorAll('.reveal');
 
-const observador = new IntersectionObserver((entradas) => {
-    entradas.forEach((entrada, indice) => {
-        if (entrada.isIntersecting) {
-            setTimeout(() => {
+const movimentoReduzido = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+);
+
+// Verificar se o navegador suporta a funcionalidade
+
+if ('IntersectionObserver' in window && !movimentoReduzido.matches) {
+
+    const observador = new IntersectionObserver(entradas => {
+
+        entradas.forEach(entrada => {
+
+            if (entrada.isIntersecting) {
+
                 entrada.target.classList.add('visivel');
-            }, indice * 80);
-            observador.unobserve(entrada.target);
+                entrada.target.classList.remove('pendente');
+
+                observador.unobserve(entrada.target);
+            }
+        });
+
+    }, {
+        threshold: 0,
+        rootMargin: '0px 0px 40px 0px'
+    });
+
+    elementosReveal.forEach(elemento => {
+
+        if (!elemento.classList.contains('visivel')) {
+
+            elemento.classList.add('pendente');
+
+            observador.observe(elemento);
         }
     });
-}, {
-    threshold: 0.15
-});
 
-elementosReveal.forEach(elemento => observador.observe(elemento));
+} else {
+
+    elementosReveal.forEach(elemento => {
+
+        elemento.classList.add('visivel');
+    });
+}
 
 const botaoTopo = document.getElementById('botao-topo');
 
@@ -162,5 +311,54 @@ window.addEventListener('scroll', () => {
 });
 
 botaoTopo.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    window.scrollTo({
+        top: 0,
+        behavior: movimentoReduzido.matches
+            ? 'instant'
+            : 'smooth'
+    });
 });
+
+// Controlar a visibilidade do menu durante a rolagem
+
+let ultimoScroll = Math.max(0, window.scrollY);
+
+window.addEventListener('scroll', () => {
+
+    const scrollAtual = Math.max(0, window.scrollY);
+
+    if (window.innerWidth > 768) {
+        toggleBtn.classList.remove('escondido');
+        ultimoScroll = scrollAtual;
+        return;
+    }
+
+    if (
+        menu.classList.contains('aberto') ||
+        scrollAtual <= 80
+    ) {
+        toggleBtn.classList.remove('escondido');
+        ultimoScroll = scrollAtual;
+        return;
+    }
+
+    if (Math.abs(scrollAtual - ultimoScroll) < 5) {
+        return;
+    }
+
+    if (scrollAtual > ultimoScroll) {
+
+        // Rolando para baixo
+        toggleBtn.classList.add('escondido');
+
+    } else {
+
+        // Rolando para cima
+        toggleBtn.classList.remove('escondido');
+
+    }
+
+    ultimoScroll = scrollAtual;
+
+}, { passive: true });

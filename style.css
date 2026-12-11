@@ -378,15 +378,38 @@ h1 {
     outline-offset: 3px;
 }
 
-.projetos-card.escondido {
-    display: none;
+/* Ocultar os projetos filtrados */
+
+.projetos-card[hidden] {
+    display: none !important;
 }
 
-.projetos-card:hover {
-    box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
-    transform: translateY(-10px) scale(1.03);
-    transition: all 0.5s ease;
-    cursor: pointer;
+/* Contador de projetos */
+
+.contador-projetos {
+    text-align: center;
+    color: #a5b4fc;
+
+    font-size: 0.9rem;
+    font-weight: 500;
+
+    margin: -1rem 0 2rem;
+
+    min-height: 1.5rem;
+}
+
+/* Efeito de destaque dos projetos */
+
+@media (hover: hover) and (pointer: fine)
+    and (prefers-reduced-motion: no-preference) {
+
+    .projetos-card:hover {
+
+        transform: translateY(-6px);
+
+        box-shadow:
+            0 12px 28px rgba(79, 70, 229, 0.25);
+    }
 }
 
 .projetos-caixa {
@@ -592,6 +615,52 @@ h1 {
     box-shadow: 0 5px 15px rgba(79, 70, 229, 0.4);
 }
 
+/* Melhorias do formulário de contato */
+
+.rotulo-form {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: var(--claro);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.campo-form {
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+textarea.campo-form {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.campo-form:focus-visible {
+    outline: 2px solid var(--secundaria);
+    outline-offset: 3px;
+}
+
+.aviso-form {
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+
+.status-form {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #c4b5fd;
+}
+
+.botao-form:focus-visible {
+    outline: 2px solid var(--secundaria);
+    outline-offset: 4px;
+}
+
+
+
 .texto-rodape {
     padding: 20px;
     text-align: center;
@@ -659,31 +728,43 @@ h1 {
 /* ===== RESPONSIVIDADE MOBILE ===== */
 @media (max-width: 768px) {
     .navegacao {
-        padding: 1rem 1.5rem;
-    }
-
-    .navegacao {
+        top: 0;
         background: none;
         padding: 0;
         box-shadow: none;
+        z-index: 110;
     }
-
+    
+    body.menu-aberto {
+        overflow: hidden;
+    }
+    
     .menu-toggle {
         display: flex;
         position: fixed;
-        top: 1.5rem;
-        right: 1.5rem;
+    
+        top: 1rem;
+        right: 1rem;
+    
+        width: 48px;
+        height: 48px;
+    
+        padding: 11px;
+    
+        background: rgba(15, 23, 42, 0.95);
+        backdrop-filter: blur(12px);
+    
+        border: 1px solid var(--vidro);
+        border-radius: 12px;
+    
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    
         z-index: 200;
     }
-
-    .menu-toggle {
-        transition: transform 0.3s ease, opacity 0.3s ease;
-    }
-
-    .menu-toggle.escondido {
-        transform: translateY(-80px);
-        opacity: 0;
-        pointer-events: none;
+    
+    .menu-toggle:focus-visible {
+        outline: 2px solid var(--secundaria);
+        outline-offset: 4px;
     }
 
     .menu-link::after {
@@ -694,24 +775,46 @@ h1 {
         position: fixed;
         top: 0;
         right: 0;
+    
         height: 100vh;
-        width: min(75vw, 300px);
+        height: 100dvh;
+    
+        width: min(85vw, 320px);
+    
         flex-direction: column;
-        justify-content: center;
+        justify-content: flex-start;
         align-items: flex-start;
         gap: 0;
+    
         background: rgba(10, 15, 28, 0.98);
         backdrop-filter: blur(12px);
+    
         border-left: 1px solid var(--vidro);
-        padding: 0 2.5rem;
+    
+        padding: 5.5rem 2rem 2rem;
+    
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    
+        visibility: hidden;
         transform: translateX(100%);
+    
         transition: transform 0.35s ease;
+    
         z-index: 150;
     }
-
+    
     .menu.aberto {
+        visibility: visible;
         transform: translateX(0);
+    
         box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+        .menu {
+            transition: none;
+        }
     }
 
     .menu li {
@@ -794,21 +897,45 @@ h1 {
     border: 0;
 }
 
+/* ==============================
+   ANIMAÇÕES DE ENTRADA
+============================== */
+
 .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
+    opacity: 1;
+    translate: 0 0;
 }
 
-.reveal.visivel {
-    opacity: 1;
-    transform: translateY(0);
+@media (prefers-reduced-motion: no-preference) {
+
+    .reveal {
+        transition:
+            opacity 0.45s ease,
+            translate 0.45s ease,
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
+    }
+
+    .reveal.pendente:not(.visivel):not(:focus-within) {
+        opacity: 0;
+        translate: 0 20px;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
     .reveal {
         opacity: 1;
-        transform: none;
+        translate: none;
+        transition: none;
+    }
+
+    .efeito-transform,
+    .botao-topo {
         transition: none;
     }
 }
@@ -885,3 +1012,32 @@ h1 {
     padding: 3px 10px;
     border-radius: 12px;
 }
+
+/* Visibilidade do menu durante a rolagem */
+
+@media (max-width: 768px) {
+
+    .menu-toggle {
+        transition:
+            transform 0.3s ease,
+            opacity 0.3s ease;
+    }
+
+    .menu-toggle.escondido:not(:focus-visible) {
+        transform: translateY(-100px);
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    body.menu-aberto .menu-toggle.escondido {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-toggle {
+        transition: none;
+    }
+}   
