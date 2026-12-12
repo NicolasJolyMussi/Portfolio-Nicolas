@@ -362,3 +362,66 @@ window.addEventListener('scroll', () => {
     ultimoScroll = scrollAtual;
 
 }, { passive: true });
+
+// ========================================
+// SCROLLSPY — ACTIVE NAVIGATION
+// ========================================
+
+const secoesNavegacao = document.querySelectorAll(
+    'main > section[id]'
+);
+
+const linksNavegacao = document.querySelectorAll(
+    '.menu-link[href^="#"]'
+);
+
+function atualizarScrollSpy() {
+
+    const posicao = window.scrollY + 150;
+
+    let secaoAtiva = secoesNavegacao[0]?.id;
+
+    secoesNavegacao.forEach(secao => {
+
+        if (posicao >= secao.offsetTop) {
+            secaoAtiva = secao.id;
+        }
+    });
+
+    // Identificar o final da página
+
+    const finalPagina =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 5;
+
+    if (finalPagina && secoesNavegacao.length) {
+        secaoAtiva =
+            secoesNavegacao[secoesNavegacao.length - 1].id;
+    }
+
+    // Atualizar os links
+
+    linksNavegacao.forEach(link => {
+
+        const ativo =
+            link.getAttribute('href') === `#${secaoAtiva}`;
+
+        link.classList.toggle('ativo', ativo);
+
+        if (ativo) {
+            link.setAttribute('aria-current', 'location');
+        } else {
+            link.removeAttribute('aria-current');
+        }
+    });
+}
+
+window.addEventListener('scroll', atualizarScrollSpy, {
+    passive: true
+});
+
+window.addEventListener('resize', atualizarScrollSpy);
+
+window.addEventListener('load', atualizarScrollSpy);
+
+atualizarScrollSpy();
