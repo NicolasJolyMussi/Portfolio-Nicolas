@@ -69,10 +69,47 @@
     <main id="conteudo-principal">
 
         <section id="inicio" class="cabecalho" aria-labelledby="titulo-principal">
-            <img src="img/webp/Eu.webp" alt="Foto de Nícolas Joly Mussi" class="foto-perfil" fetchpriority="high">
-            <h1 id="titulo-principal">Nícolas Joly Mussi</h1>
-            <div class="hero-divisor"></div>
-            <p class="cabecalho-sub-titulo">Estudante de Engenharia de Software</p>
+            <div class="hero-layout">
+
+                <div class="hero-visual">
+                    <img src="img/webp/Eu.webp"
+                        alt="Foto de Nícolas Joly Mussi"
+                        class="foto-perfil"
+                        fetchpriority="high">
+                </div>
+
+                <div class="hero-texto">
+
+                    <span class="hero-saudacao">Olá, eu sou</span>
+
+                    <h1 id="titulo-principal">Nícolas Joly Mussi</h1>
+
+                    <h2 class="hero-cargo">Desenvolvedor Full-Stack</h2>
+
+                    <div class="hero-divisor"></div>
+
+                    <p class="cabecalho-sub-titulo">
+                        Estudante de Engenharia de Software, ingressando no
+                        5º período, com foco no desenvolvimento de aplicações
+                        web, integração de APIs e soluções de ponta a ponta.
+                    </p>
+
+                    <div class="hero-acoes">
+
+                        <a href="#projetos" class="hero-cta hero-cta--primario">
+                            Ver projetos
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                        <a href="#contato" class="hero-cta hero-cta--secundario">
+                            Entre em contato
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
             <a href="#sobre" class="scroll-indicador" aria-label="Rolar para a seção Sobre">
                 <span></span>
             </a>
@@ -445,10 +482,10 @@
             </form>
         </section>
 
-        <footer>
-            <p class="texto-rodape">&copy; Desenvolvido por Nícolas Joly Mussi</p>
-
     </main>
+
+    <footer>
+        <p class="texto-rodape">&copy; Desenvolvido por Nícolas Joly Mussi</p>
     </footer>
 
     <button id="botao-topo" class="botao-topo" aria-label="Voltar ao início">
