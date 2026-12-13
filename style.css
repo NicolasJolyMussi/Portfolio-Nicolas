@@ -520,9 +520,7 @@ select {
 
 /* Hero — CTA Microinteractions */
 
-@media (hover: hover)
-    and (pointer: fine)
-    and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
 
     .hero-cta--primario span {
         display: inline-block;
@@ -635,8 +633,7 @@ select {
     display: grid;
 
     grid-template-columns:
-        minmax(0, 1.4fr)
-        minmax(0, 1fr);
+        minmax(0, 1.4fr) minmax(0, 1fr);
 
     align-items: start;
     gap: clamp(1.5rem, 4vw, 4rem);
@@ -881,9 +878,7 @@ select {
 
 /* About — Microinteractions */
 
-@media (hover: hover)
-    and (pointer: fine)
-    and (prefers-reduced-motion: no-preference) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
 
     .sobre-formacao,
     .sobre-indicador {
@@ -958,82 +953,208 @@ select {
 .stack-titulo {
     color: var(--claro);
     text-align: center;
-    margin-bottom: 2.5rem;
+    margin-bottom: var(--space-xs);
 }
 
-.stack-lista-categorias {
+.stack-descricao {
+    max-width: 650px;
+    margin: 0 auto var(--section-title-gap);
+
+    color: rgba(226, 232, 240, 0.8);
+
+    font-size: clamp(0.9rem, 1.5vw, 1rem);
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* Tech Stack — Grid Layout */
+
+.stack-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: clamp(1rem, 2.5vw, 2rem);
+
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+
+    align-items: stretch;
+}
+
+/* Tech Stack — Category Cards */
+
+.stack-card {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    max-width: 800px;
-    margin: 0 auto;
+
+    gap: clamp(1rem, 2vw, 1.5rem);
+
+    min-width: 0;
+    padding: clamp(1rem, 3vw, 2rem);
+
+    background: var(--surface-glass);
+    border: var(--border-surface);
+    border-radius: var(--radius-lg);
+
+    backdrop-filter: var(--blur-sm);
 }
 
-.stack-linha {
+.stack-card-cabecalho {
     display: flex;
     align-items: center;
-    gap: 1rem;
-    background: rgba(255, 255, 255, 0.03);
-    border-radius: 10px;
-    padding: 1rem 1.25rem;
+    gap: var(--space-sm);
 }
 
-.stack-barra {
-    width: 4px;
-    height: 32px;
-    border-radius: 2px;
+.stack-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
     flex-shrink: 0;
+
+    background: rgba(79, 70, 229, 0.15);
+    color: #a5b4fc;
+
+    border-radius: var(--radius-md);
 }
 
-.stack-barra--indigo {
-    background: var(--primaria);
+.stack-icone svg {
+    width: 24px;
+    height: 24px;
 }
 
-.stack-barra--roxo {
-    background: var(--secundaria);
+.stack-card-titulo {
+    color: var(--claro);
+
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.4;
 }
 
-.stack-rotulo {
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: rgba(226, 232, 240, 0.5);
-    width: 90px;
-    flex-shrink: 0;
-}
+/* Tech Stack — Technology Items */
 
-.stack-pills {
+.stack-tecnologias {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: var(--space-xs);
+
+    list-style: none;
 }
 
-.stack-pill {
-    font-size: 0.8rem;
-    color: var(--claro);
-    padding: 0.35rem 0.8rem;
-    border-radius: 20px;
-}
+.stack-tecnologia {
+    display: block;
+    min-width: 0;
 
-.stack-pill--indigo {
+    padding: 0.45rem 0.85rem;
+
     background: rgba(79, 70, 229, 0.12);
     border: 1px solid rgba(79, 70, 229, 0.3);
+    border-radius: var(--radius-sm);
+
+    color: #a5b4fc;
+
+    font-size: 0.85rem;
+    font-weight: 500;
+
+    max-width: 100%;
+    overflow-wrap: anywhere;
 }
 
-.stack-pill--roxo {
+/* Tech Stack — Purple Variant */
+
+.stack-card--roxo .stack-icone {
+    background: rgba(124, 58, 237, 0.15);
+    color: #c4b5fd;
+}
+
+.stack-card--roxo .stack-tecnologia {
     background: rgba(124, 58, 237, 0.12);
-    border: 1px solid rgba(124, 58, 237, 0.3);
+    border-color: rgba(124, 58, 237, 0.3);
+    color: #c4b5fd;
 }
 
-@media (max-width: 600px) {
-    .stack-linha {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
+/* Tech Stack — Core Technologies */
+
+.stack-card .stack-tecnologia--principal {
+    font-weight: 700;
+
+    background: rgba(79, 70, 229, 0.20);
+    border-color: currentColor;
+}
+
+.stack-card--roxo .stack-tecnologia--principal {
+    background: rgba(124, 58, 237, 0.20);
+}
+
+/* Tech Stack — Microinteractions */
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+
+    .stack-card {
+        transition:
+            border-color var(--transition-normal),
+            box-shadow var(--transition-normal);
     }
 
-    .stack-rotulo {
-        width: auto;
+    .stack-card:hover {
+        border-color: var(--primaria);
+
+        box-shadow:
+            0 0 25px rgba(79, 70, 229, 0.15);
+    }
+
+    .stack-card--roxo:hover {
+        border-color: var(--secundaria);
+
+        box-shadow:
+            0 0 25px rgba(124, 58, 237, 0.15);
+    }
+}
+
+/* Tech Stack — Responsive Layout */
+
+@media (max-width: 768px) {
+    .stack-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .stack-card {
+        padding: var(--space-sm);
+        gap: var(--space-sm);
+    }
+
+    .stack-card-cabecalho {
+        gap: 0.75rem;
+    }
+
+    .stack-icone {
+        width: 40px;
+        height: 40px;
+    }
+
+    .stack-icone svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .stack-card-titulo {
+        font-size: 1.1rem;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .stack-tecnologia {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.65rem;
+    }
+
+    .stack-tecnologias {
+        gap: 6px;
     }
 }
 
@@ -1607,8 +1728,7 @@ textarea.campo-form {
         align-items: stretch;
 
         gap: var(--space-xs);
-        padding: var(--space-3xl) var(--space-sm)
-                 var(--space-lg);
+        padding: var(--space-3xl) var(--space-sm) var(--space-lg);
 
         background: rgba(10, 15, 28, 0.98);
         backdrop-filter: var(--blur-md);
@@ -1664,11 +1784,9 @@ textarea.campo-form {
         background: rgba(124, 58, 237, 0.12);
         box-shadow: inset 3px 0 0 var(--secundaria);
 
-        color: color-mix(
-            in srgb,
-            var(--secundaria) 45%,
-            var(--claro)
-        );
+        color: color-mix(in srgb,
+                var(--secundaria) 45%,
+                var(--claro));
 
         font-weight: 600;
     }
@@ -1839,6 +1957,7 @@ textarea.campo-form {
 /* Acessibilidade da navegação */
 
 @media (prefers-reduced-motion: reduce) {
+
     .menu,
     .menu-toggle,
     .menu-toggle span,
