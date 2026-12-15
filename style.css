@@ -2660,3 +2660,31 @@ textarea.campo-form {
         display: none;
     }
 }
+
+/* Accessibility — Skip Link */
+
+.skip-link {
+    position: fixed;
+    top: var(--space-sm);
+    left: var(--space-sm);
+    z-index: 3000;
+
+    padding: 0.85rem 1.25rem;
+
+    background: var(--escuro);
+    color: var(--claro);
+
+    border: 2px solid var(--secundaria);
+    border-radius: var(--radius-md);
+
+    font-weight: 600;
+    text-decoration: none;
+
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+    outline: 2px solid var(--claro);
+    outline-offset: 4px;
+}

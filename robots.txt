@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nicolasjolymussi.github.io/Portfolio-Nicolas/sitemap.xml
