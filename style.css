@@ -74,9 +74,9 @@ html {
 
     /* Responsive Container Tokens */
 
-    --container-hero: clamp(1000px, calc(50vw + 280px), 1320px);
-    --container-content: clamp(1100px, calc(50vw + 380px), 1420px);
-    --container-wide: clamp(1200px, calc(50vw + 480px), 1520px);
+    --container-hero: clamp(1000px, calc(115vw - 656px), 2100px);
+    --container-content: clamp(1100px, calc(115vw - 556px), 2200px);
+    --container-wide: clamp(1200px, calc(115vw - 456px), 2300px);
 }
 
 body {
@@ -668,7 +668,7 @@ select {
     gap: clamp(1.5rem, 4vw, 4rem);
 
     width: 100%;
-    max-width: 1100px;
+    max-width: var(--container-content);
 
     padding: clamp(1rem, 3vw, 2.5rem);
     margin: 0 auto;
@@ -927,6 +927,132 @@ select {
     }
 }
 
+/* About — Curriculum */
+
+.curriculo {
+    width: 100%;
+    max-width: var(--container-content);
+    margin: var(--space-lg) auto 0;
+}
+
+.curriculo-titulo {
+    color: var(--claro);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+    font-weight: 700;
+    margin-bottom: var(--space-md);
+}
+
+.curriculo-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: var(--space-lg);
+    padding: clamp(1.25rem, 2.5vw, 2.25rem);
+
+    background:
+        linear-gradient(120deg, rgba(124, 58, 237, 0.12), transparent),
+        var(--surface-glass);
+
+    border: var(--border-surface);
+    border-radius: var(--radius-lg);
+    backdrop-filter: var(--blur-sm);
+}
+
+.curriculo-identidade {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    min-width: 0;
+}
+
+.curriculo-formato {
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+
+    background: rgba(124, 58, 237, 0.15);
+    border: 1px solid rgba(124, 58, 237, 0.25);
+    border-radius: var(--radius-md);
+
+    color: #c4b5fd;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.curriculo-informacoes {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.curriculo-informacoes p {
+    color: rgba(226, 232, 240, 0.7);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.curriculo-informacoes .curriculo-nome {
+    color: var(--claro);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.curriculo-acoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+}
+
+/* Curriculum — Responsive Layout */
+
+@media (max-width: 900px) {
+
+    .curriculo-card {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-md);
+    }
+
+    .curriculo-acoes {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+
+    .curriculo-acoes {
+        grid-template-columns: 1fr;
+    }
+
+    .curriculo-identidade {
+        gap: var(--space-sm);
+    }
+
+    .curriculo-formato {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* Curriculum — Focus Feedback */
+
+.curriculo-card:focus-within {
+    border-color: var(--secundaria);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+    .curriculo-card {
+        transition: border-color 0.25s ease;
+    }
+}
+
 /* About — Responsive Layout */
 
 @media (max-width: 900px) {
@@ -1005,7 +1131,7 @@ select {
     gap: clamp(1rem, 2.5vw, 2rem);
 
     width: 100%;
-    max-width: 1100px;
+    max-width: var(--container-content);
     margin: 0 auto;
 
     align-items: stretch;
@@ -1311,7 +1437,7 @@ select {
     gap: clamp(1rem, 2.5vw, 2rem);
 
     width: 100%;
-    max-width: 1200px;
+    max-width: var(--container-wide);
     margin: 0 auto;
 
     align-items: stretch;
@@ -1499,7 +1625,7 @@ select {
     gap: clamp(1.5rem, 4vw, 3rem);
 
     width: 100%;
-    max-width: 1100px;
+    max-width: var(--container-content);
     margin: 0 auto;
 }
 
@@ -1969,7 +2095,7 @@ textarea.campo-form {
     gap: var(--space-md);
 
     width: 100%;
-    max-width: 1100px;
+    max-width: var(--container-content);
     margin: 0 auto;
 }
 
